@@ -10,7 +10,6 @@ const paths = [
   '/servicos/',
   '/galeria/',
   '/blog/',
-  '/atualizacoes/',
   '/sobre/',
   '/contato/',
   ...services.map((service) => `/${service.slug}/`),

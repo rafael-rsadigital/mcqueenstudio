@@ -20,15 +20,15 @@ const schema = {
   dateModified: update.date,
   inLanguage: 'pt-BR',
   mainEntityOfPage: { '@type': 'WebPage', '@id': canonical },
-  isPartOf: { '@type': 'CollectionPage', name: 'Atualizações recentes', url: 'https://www.mcqueenstudio.com.br/atualizacoes/' },
+  isPartOf: { '@type': 'CollectionPage', name: 'Galeria e Atualizações', url: 'https://www.mcqueenstudio.com.br/galeria/' },
   author: { '@type': 'Organization', name: company.name, url: 'https://www.mcqueenstudio.com.br/' },
   publisher: { '@type': 'AutomotiveBusiness', name: company.name, url: 'https://www.mcqueenstudio.com.br/', sameAs: company.sameAs }
 };
 ---
-<BaseLayout title={update.title} description={update.description} path={`/atualizacoes/${update.slug}/`} image={update.image} schema={schema} breadcrumbs={['Atualizações recentes', update.title]}>
+<BaseLayout title={update.title} description={update.description} path={`/atualizacoes/${update.slug}/`} image={update.image} schema={schema} breadcrumbs={['Galeria e Atualizações', update.title]}>
   <article class="update-page">
     <header class="wrap update-header">
-      <a class="update-back" href="/atualizacoes/">← Todas as atualizações</a>
+      <a class="update-back" href="/galeria/#atualizacoes">← Galeria e atualizações</a>
       <p class="eyebrow">{update.serviceLabel} · {dateLabel}</p>
       <h1>{update.title}</h1>
       <p class="update-intro">{update.description.replace(/\.\.\.$/, '')}</p>

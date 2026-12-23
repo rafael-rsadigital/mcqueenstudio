@@ -305,3 +305,6 @@ p { color: var(--muted); }
 .home-updates-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
 @media(max-width:980px){.home-updates-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:680px){.home-updates{padding:44px 0 52px}.home-updates-heading{align-items:flex-start;flex-direction:column;gap:14px}.home-updates-grid{grid-template-columns:1fr;gap:16px}}
+.gallery-entry{display:flex;min-width:0}
+.gallery-entry.is-hidden{display:none}
+.gallery-entry .update-card{flex:1}
