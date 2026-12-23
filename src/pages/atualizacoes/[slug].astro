@@ -1,0 +1,82 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import UpdateCard from '../../components/UpdateCard.astro';
+import { updates, latestUpdates } from '../../data/atualizacoes.js';
+import { company, whatsappUrl } from '../../data/site.js';
+export function getStaticPaths() {
+  return updates.map((update) => ({ params: { slug: update.slug }, props: { update } }));
+}
+const { update } = Astro.props;
+const canonical = `https://www.mcqueenstudio.com.br/atualizacoes/${update.slug}/`;
+const dateLabel = new Date(update.date + 'T12:00:00').toLocaleDateString('pt-BR', { day: '2-digit', month: 'long', year: 'numeric' });
+const related = latestUpdates.filter((item) => item.slug !== update.slug).slice(0, 3);
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: update.title,
+  description: update.description,
+  image: new URL(update.image, 'https://www.mcqueenstudio.com.br').toString(),
+  datePublished: update.date,
+  dateModified: update.date,
+  inLanguage: 'pt-BR',
+  mainEntityOfPage: { '@type': 'WebPage', '@id': canonical },
+  isPartOf: { '@type': 'CollectionPage', name: 'Atualizações recentes', url: 'https://www.mcqueenstudio.com.br/atualizacoes/' },
+  author: { '@type': 'Organization', name: company.name, url: 'https://www.mcqueenstudio.com.br/' },
+  publisher: { '@type': 'AutomotiveBusiness', name: company.name, url: 'https://www.mcqueenstudio.com.br/', sameAs: company.sameAs }
+};
+---
+<BaseLayout title={update.title} description={update.description} path={`/atualizacoes/${update.slug}/`} image={update.image} schema={schema} breadcrumbs={['Atualizações recentes', update.title]}>
+  <article class="update-page">
+    <header class="wrap update-header">
+      <a class="update-back" href="/atualizacoes/">← Todas as atualizações</a>
+      <p class="eyebrow">{update.serviceLabel} · {dateLabel}</p>
+      <h1>{update.title}</h1>
+      <p class="update-intro">{update.description.replace(/\.\.\.$/, '')}</p>
+    </header>
+    <figure class="wrap update-cover">
+      <img src={update.image} alt={update.imageAlt} fetchpriority="high" />
+    </figure>
+    <div class="wrap update-layout">
+      <div class="update-content">
+        {update.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+        <div class="update-actions">
+          <a class="update-cta" href={whatsappUrl(update.whatsappService)} target="_blank" rel="noreferrer">Solicitar orçamento pelo WhatsApp <span>↗</span></a>
+          <a class="update-service-link" href={update.servicePath}>Conhecer {update.serviceLabel.toLowerCase()} <span>→</span></a>
+          <a class="update-google-link" href={update.googleUrl} target="_blank" rel="noreferrer">Ver postagem no Google <span>↗</span></a>
+        </div>
+      </div>
+    </div>
+    <section class="update-related">
+      <div class="wrap">
+        <p class="eyebrow">Continue vendo</p>
+        <h2>Outras atualizações recentes</h2>
+        <div class="update-related-grid">
+          {related.map((item) => <UpdateCard update={item} />)}
+        </div>
+      </div>
+    </section>
+  </article>
+</BaseLayout>
+<style>
+.update-page{background:#0a0a0c;color:#f4f4f2}
+.update-header{padding-top:clamp(128px,13vw,164px);padding-bottom:34px}
+.update-back{color:#fff;text-decoration:none;font-weight:800;font-size:.85rem}
+.eyebrow{color:#e34b50;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;font-weight:800;margin:30px 0 0}
+.update-header h1{font:700 clamp(2rem,4vw,3.4rem)/1.08 'Space Grotesk',sans-serif;letter-spacing:-.045em;max-width:900px;margin:16px 0}
+.update-intro{max-width:760px;color:#b6b7bc;font-size:1.02rem;line-height:1.75;margin:0}
+.update-cover{margin-top:0;margin-bottom:0}
+.update-cover img{width:100%;max-height:680px;object-fit:cover;display:block;background:#19191c}
+.update-layout{padding-top:44px;padding-bottom:64px}
+.update-content{max-width:760px}
+.update-content p{color:#cfd0d3;font-size:1rem;line-height:1.85;margin:0 0 20px}
+.update-actions{display:flex;flex-wrap:wrap;align-items:center;gap:16px 26px;border-top:1px solid #2a2a2e;padding-top:28px;margin-top:34px}
+.update-cta{display:inline-flex;align-items:center;gap:14px;background:#a51e25;color:#fff;text-decoration:none;font-weight:800;font-size:.9rem;padding:15px 20px}
+.update-service-link,.update-google-link{color:#fff;text-decoration:none;font-weight:800;font-size:.88rem}
+.update-service-link span,.update-google-link span{color:#a51e25}
+.update-related{background:#111113;border-top:1px solid #242428;color:#fff;padding:60px 0 76px}
+.update-related .eyebrow{color:#e34b50;margin-top:0}
+.update-related h2{font:700 clamp(1.7rem,3vw,2.5rem)/1.1 'Space Grotesk',sans-serif;letter-spacing:-.04em;margin:12px 0 28px}
+.update-related-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+@media(max-width:980px){.update-related-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:680px){.update-header{padding-top:112px}.update-cover img{max-height:520px}.update-layout{padding-top:34px;padding-bottom:52px}.update-related-grid{grid-template-columns:1fr;gap:16px}.update-cta{width:100%;justify-content:center;text-align:center}}
+</style>

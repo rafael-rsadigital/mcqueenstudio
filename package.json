@@ -7,7 +7,8 @@
     "dev": "astro dev --host 0.0.0.0 --port 3000",
     "build": "astro build",
     "preview": "astro preview --host 0.0.0.0",
-    "check": "astro check"
+    "check": "astro check",
+    "sitemap": "node scripts/gerar-sitemap.mjs"
   },
   "dependencies": {
     "@astrojs/check": "^0.9.4",

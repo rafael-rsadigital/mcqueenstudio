@@ -1,0 +1,32 @@
+---
+const { update } = Astro.props;
+const date = new Date(update.date + 'T12:00:00').toLocaleDateString('pt-BR', { day: '2-digit', month: 'short', year: 'numeric' });
+---
+<article class="update-card">
+  <a class="update-card-image" href={`/atualizacoes/${update.slug}/`}>
+    <img src={update.image} alt={update.imageAlt} loading="lazy" />
+  </a>
+  <div class="update-card-copy">
+    <p class="update-card-meta">{date} · {update.serviceLabel}</p>
+    <h3><a href={`/atualizacoes/${update.slug}/`}>{update.title}</a></h3>
+    <a class="update-card-link" href={`/atualizacoes/${update.slug}/`}>Ver atualização <span>↗</span></a>
+  </div>
+</article>
+<style>
+.update-card{background:#fff;color:#171719;display:flex;flex-direction:column;min-width:0}
+.update-card-image{display:block;aspect-ratio:4/3;overflow:hidden;background:#19191c}
+.update-card-image img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s}
+.update-card:hover .update-card-image img{transform:scale(1.035)}
+.update-card-copy{padding:18px;display:flex;flex-direction:column;align-items:flex-start;flex:1}
+.update-card-meta{color:#a51e25;font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;font-weight:800;line-height:1.5;margin:0}
+.update-card h3{font:700 1.05rem/1.25 'Space Grotesk',sans-serif;letter-spacing:-.02em;margin:10px 0 14px}
+.update-card h3 a{color:inherit;text-decoration:none}
+.update-card-link{margin-top:auto;color:#171719;text-decoration:none;font-weight:800;font-size:.8rem}
+.update-card-link span{color:#a51e25}
+@media(max-width:680px){
+  .update-card{flex-direction:row}
+  .update-card-image{flex:0 0 38%;aspect-ratio:auto;min-height:150px}
+  .update-card-copy{padding:14px}
+  .update-card h3{font-size:.98rem}
+}
+</style>
